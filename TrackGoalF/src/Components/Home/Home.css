@@ -1,0 +1,42 @@
+.nav{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    
+    margin: 10px;
+}
+.add{
+    margin-left: 5%;
+    margin-top: 20px;
+    padding-top: 40px;
+}
+.textadd{
+    width:60%;
+    height: 30px;
+}
+.addbt{
+    width:15vh;
+    height: 35px;
+}
+.btdiv{
+    padding-left: 7px;
+}
+.add{
+    display: flex;
+}
+.cntbt{
+    width: 15%;
+    margin-left: 5px;
+}
+.goalshow{
+    background-color: aqua;
+    width:60%;
+}
+.goalss{
+    margin-top: 20px;
+    margin-left: 5%;
+    display: flex;
+}
+.countshow{
+    padding-left: 13%;
+}
