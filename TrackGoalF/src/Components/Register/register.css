@@ -1,0 +1,60 @@
+.register{
+    background-color:#f8fafc;
+    color: #334155;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+.reg-container{
+    /*display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;*/
+    border-radius: 20px;
+    background-color: white;
+    height: 90%;
+    width: 90%;
+    padding: 2rem;
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.reg-head{
+    text-align: center;
+    font-size: 3.5rem;
+    color: #4f46e5;
+}
+.reg-user,.reg-pass,.reg-age,.reg-name,.reg-email{
+    width: 25%;
+    height: 35px;
+    margin-top: 2rem;
+    padding-left: 4px;
+    letter-spacing: 2px;
+    color: #4f46e5;
+    background-color:hsla(0, 6%, 83%, 0.2);
+    border:1px;
+    border-radius: 4px;
+}
+.reg-btn{
+    width: 25%;
+    height:10%;
+    border-radius: 5px;
+    box-shadow: 1px 1px rgba(0, 0, 0, 0.2);
+    border: 1px;
+    margin: 2rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 1s ease;
+}
+.reg-btn:hover{
+    letter-spacing: 3px;
+    background-color: #4f46e5;
+    color: #334155;
+    transform: scale(1.05);
+}
+.already-register{
+    color: #4f46e5;
+}

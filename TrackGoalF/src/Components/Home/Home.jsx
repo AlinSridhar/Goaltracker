@@ -1,68 +1,65 @@
 import './Home.css';
-import axios from 'axios';
-import { useEffect, useState } from 'react';
-
+import '../../App.css';
+import { useState,useEffect } from 'react';
 function Home() {
-    const [goals, setGoals] = useState([]);
-    const [goalText, setGoalText] = useState('');
-    const [count, setCount] = useState(0);
+    const [count,setCount] = useState(0);
+    const progress = (count/12*100)+'%';
+    const [goals,setGoals] = useState([]);
 
-    useEffect(() => {
-        axios.get("http://localhost:8080/api/goals")
-            .then(response => setGoals(response.data))
-            .catch(error => console.error("Error fetching goals"));
-    }, []);
-
-    function postgoal() {
-        const newGoal = {
-            goal: goalText,
-            count: count
-        };
-
-        axios.post("http://localhost:8080/api/goals", newGoal)
-            .then(response => {
-                console.log("Goal added:", response.data);
-                setGoals([...goals, response.data]);
-                setGoalText("");
-                setCount(0);
-            })
-            .catch(error => console.error("Error adding goal"));
+    const countincrement=()=>{
+        if(count<12)
+        setCount(count+1);
+    }
+    const countdecrement=()=>{
+        if(count>0)
+        setCount(count-1);
     }
 
-    return (
-        <div>
-            <div className="nav">
-                <h2 className="heading">GOAL TRACKER</h2>
-                <h2>USERNAME</h2>
-            </div>
+    const user = JSON.parse(localStorage.getItem('user'));
 
-            <div className='add'>
-                <input
-                    type='text'
-                    placeholder='TYPE YOUR GOAL HERE'
-                    className='textadd'
-                    value={goalText}
-                    onChange={(e) => setGoalText(e.target.value)}
-                />
-                <input
-                    type="number"
-                    placeholder='COUNT'
-                    className='cntbt'
-                    value={count}
-                    onChange={(e) => setCount(parseInt(e.target.value))}
-                />
-                <div className='btdiv'>
-                    <button className='addbt' onClick={postgoal}>ADD GOAL</button>
+    useEffect(()=>{
+        axios.get('http://localhost:2000/dashboard/${user.id}')
+        .then(res => {setGoals(res.data);})
+        .catch(err => { alert(err.response?.data?.error);});
+    },[]);
+    return (
+        <div className="contain">
+            <div className="header">
+                <h1>GOAL TRACKER</h1>
+                <span><i>VICTORY BELONGS TO THE MOST TENACIOUS</i></span>
+            </div>
+            <div className="goalhead">
+                <div className="goaltop">
+                    <h1>My Goals</h1>
+                    <button className="goalbtn">Add Goal</button>
+                </div>
+                
+
+                <div className="goals">
+                    <h2>GOAL NAME</h2>
+                    <div className="progressbar">
+                        <div className="progress" style={{width:progress}}></div>
+                    </div>
+                    <span className="count">{count}/12</span>
+                    <div className="counter">
+                        <button className="counterbtn" onClick={countdecrement}>-</button>
+                        <p className="counternum">{count}</p>
+                        <button className="counterbtn" onClick={countincrement}>+</button>
+                    </div>
                 </div>
             </div>
-
-            <div id="goals">
-                {goals.map((goal, index) => (
-                    <div key={index} className='goalss'>
-                        <h2 className='goalshow'>{goal.goal}</h2>
-                        <h2 className='countshow'>{goal.count}</h2>
+            <div className="stats">
+                <h1 style={{ paddingLeft: '15px' }}>STATS</h1>
+                <div style={{ display: 'flex' }}>
+                    <div className="stat com">
+                        <span>COMPLETED</span>
+                        <h1>6</h1>
                     </div>
-                ))}
+                    <div className="stat ong">
+                        <span>ONGOING</span>
+                        <h1>5</h1>
+                    </div>
+                </div>
             </div>
         </div>
     );
