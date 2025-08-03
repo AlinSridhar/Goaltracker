@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
-import './login.css'
+import { useNavigate,Link } from 'react-router-dom';
+import './login.css';
+import Register from '../Register/Register';
 function Login()
 {
     const [loginData,setloginData]=useState({
@@ -9,15 +10,18 @@ function Login()
         'password':''
     });
     const navigate = useNavigate();
-    const handleLogin = async() => {
+    const handleLogin = async(e) => {
+        e.preventDefault();
         try{
-            const res= await axios.post('httlp://localhost:2000/register');
+            console.log("Received login body:"+ loginData);
+            const res= await axios.post('${process.env.REACT_APP_API_BASE_URL}/login',loginData);
             const user = res.data.user;
             localStorage.setItem('user',JSON.stringify(user));
             navigate('/dashboard');
         }
         catch(err){
-            alert(err.response?.data?.error);
+            console.log(err);
+            alert("error: " + (err.response?.data?.error || err.response?.data?.message));
         }
         
     }
@@ -25,9 +29,9 @@ function Login()
         <div className='login'>
             <div className="container">
                 <h2 className='login-head'>LOGIN</h2>
-                <input type='text' className='user' placeholder='USERNAME' onChange={(e) => {setloginData(...loginData,username=(e.target.value))}}></input>
-                <input type='password' className='pass' placeholder='PASSWORD' onChange={(e) => {setloginData(...loginData,password=(e.target.value))}}></input>
-                <span className='not-reg'>Click to register</span>
+                <input type='text' className='user' placeholder='USERNAME' onChange={(e) => {setloginData({...loginData,username:(e.target.value)})}}></input>
+                <input type='password' className='pass' placeholder='PASSWORD' onChange={(e) => {setloginData({...loginData,password:(e.target.value)})}}></input>
+                <span className='not-reg'><Link to="/Register">Click to register</Link></span>
                 <button className='subbtn' onClick={handleLogin}>LOGIN</button>
             </div>
         </div>

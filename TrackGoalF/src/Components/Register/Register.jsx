@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import {useNavigate} from 'react-router-dom'
+import {useNavigate,Link} from 'react-router-dom'
 import './register.css';
 import axios from 'axios';
 function Register()
@@ -14,7 +14,7 @@ function Register()
     const navigate = useNavigate(); 
     const handleSubmit = async() => {
         try{
-            const res = await axios.post('http://localhost:2000/register/',formData);
+            const res = await axios.post('${process.env.REACT_APP_API_BASE_URL}/register/',formData);
             navigate('/login')
         }
         catch(err){
@@ -31,7 +31,7 @@ function Register()
                 <input type='number' name='age' className='reg-age' placeholder='AGE' value={formData.age} onChange={(e) =>setformData({...formData,age:parseInt(e.target.value)})}></input>
                 <input type='email' name='email' className='reg-email' placeholder='EMAIL' value={formData.email} onChange={(e) =>setformData({...formData,email:(e.target.value)})}></input>
                 <button className='reg-btn' onClick={handleSubmit}>REGISTER</button>
-                <span className='already-register'>Click to Log-In</span>
+                <span className='already-register'><Link to='/Login'>Click to Log-In</Link></span>
             </div>
         </div>
     )

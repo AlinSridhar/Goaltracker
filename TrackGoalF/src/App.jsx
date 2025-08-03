@@ -2,7 +2,7 @@ import Login from './Components/Login/Login'
 import {BrowserRouter as Router,Routes,Route} from 'react-router-dom'
 import './App.css'
 import Home from './Components/Home/Home'
-import Register from './Components/Register/register'
+import Register from './Components/Register/Register'
 function App() {
 
   return(
